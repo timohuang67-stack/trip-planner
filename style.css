@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+label { display: flex; flex-direction: column; }
+input, button { font: inherit; padding: .4rem; }
+li button { margin-left: .5rem; }
