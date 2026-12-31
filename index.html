@@ -4,19 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip Planner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Trip Planner</h1>
-<form id="form">
-  <label>Day <input id="day" type="number" min="1" value="1" required></label>
-  <label>Place <input id="place" required></label>
-  <label>Cost (€) <input id="cost" type="number" min="0" step="0.01" value="0" required></label>
-  <button>Add</button>
-</form>
-<div id="plan"></div>
-<p><strong>Total: €<span id="total">0.00</span></strong></p>
-<button id="copy">Copy plan</button>
+<header>
+  <h1>✈️ Where to next?</h1>
+  <form id="search">
+    <input id="city" placeholder="Type a city, e.g. Tokyo" aria-label="City" required>
+    <button>Explore</button>
+  </form>
+  <p id="status" role="status"></p>
+</header>
+<main>
+  <section class="card">
+    <div id="map"></div>
+    <div class="tabs">
+      <button data-cat="eat" class="active">🍜 Eat</button>
+      <button data-cat="stay">🛏️ Stay</button>
+      <button data-cat="fun">🎡 Fun</button>
+    </div>
+    <a id="best" target="_blank" rel="noopener" hidden></a>
+    <div id="places"><p>Search a city to see places.</p></div>
+  </section>
+  <section class="card">
+    <h2>🗓️ My plan</h2>
+    <form id="form">
+      <label>Day <input id="day" type="number" min="1" value="1" required></label>
+      <label class="grow">Place <input id="place" required></label>
+      <label>Cost (€) <input id="cost" type="number" min="0" step="0.01" value="0" required></label>
+      <button>Add</button>
+    </form>
+    <div id="plan"></div>
+    <p class="total">Total: €<span id="total">0.00</span></p>
+    <button id="copy">📋 Copy plan</button>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
